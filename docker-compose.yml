@@ -1,0 +1,241 @@
+services:
+
+  # ─── Infrastructure ───────────────────────────────────────────────────────────
+
+  mysql:
+    image: mysql:8.0
+    container_name: finpilot-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: finpilot_auth
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: finpilot-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: finpilot-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: finpilot
+      RABBITMQ_DEFAULT_PASS: finpilot123
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  mongo:
+    image: mongo:7
+    container_name: finpilot-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: finpilot
+      MONGO_INITDB_ROOT_PASSWORD: finpilot123
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ─── Microservices ────────────────────────────────────────────────────────────
+
+  auth-service:
+    build: ./services/auth-service
+    container_name: finpilot-auth
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: finpilot
+      DB_PASSWORD: finpilot123
+      DB_NAME: finpilot_auth
+      JWT_SECRET: finpilot_jwt_secret_2026_production_key
+      JWT_EXPIRES_IN: 7d
+      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
+      CLIENT_URL: http://localhost
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  account-service:
+    build: ./services/account-service
+    container_name: finpilot-accounts
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      PORT: 3002
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: finpilot
+      DB_PASSWORD: finpilot123
+      DB_NAME: finpilot_accounts
+      JWT_SECRET: finpilot_jwt_secret_2026_production_key
+      REDIS_URL: redis://redis:6379
+      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
+      CACHE_TTL: 300
+      CLIENT_URL: http://localhost
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  transaction-service:
+    build: ./services/transaction-service
+    container_name: finpilot-transactions
+    restart: unless-stopped
+    ports:
+      - "3003:3003"
+    environment:
+      PORT: 3003
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: finpilot
+      DB_PASSWORD: finpilot123
+      DB_NAME: finpilot_transactions
+      MONGO_URL: mongodb://finpilot:finpilot123@mongo:27017/finpilot_analytics?authSource=admin
+      JWT_SECRET: finpilot_jwt_secret_2026_production_key
+      REDIS_URL: redis://redis:6379
+      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
+      CACHE_TTL: 120
+      CLIENT_URL: http://localhost
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+
+  portfolio-service:
+    build: ./services/portfolio-service
+    container_name: finpilot-portfolio
+    restart: unless-stopped
+    ports:
+      - "3004:3004"
+    environment:
+      PORT: 3004
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: finpilot
+      DB_PASSWORD: finpilot123
+      DB_NAME: finpilot_portfolio
+      JWT_SECRET: finpilot_jwt_secret_2026_production_key
+      REDIS_URL: redis://redis:6379
+      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
+      CACHE_TTL: 300
+      CLIENT_URL: http://localhost
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  admin-service:
+    build: ./services/admin-service
+    container_name: finpilot-admin
+    restart: unless-stopped
+    ports:
+      - "3005:3005"
+    environment:
+      PORT: 3005
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: finpilot
+      DB_PASSWORD: finpilot123
+      DB_NAME: finpilot_auth
+      JWT_SECRET: finpilot_jwt_secret_2026_production_key
+      REDIS_URL: redis://redis:6379
+      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
+      CACHE_TTL: 60
+      CLIENT_URL: http://localhost
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  notification-service:
+    build: ./services/notification-service
+    container_name: finpilot-notifications
+    restart: unless-stopped
+    environment:
+      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  # ─── Frontend ─────────────────────────────────────────────────────────────────
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_AUTH_SERVICE_URL: http://localhost:3001
+        VITE_ACCOUNT_SERVICE_URL: http://localhost:3002
+        VITE_TRANSACTION_SERVICE_URL: http://localhost:3003
+        VITE_PORTFOLIO_SERVICE_URL: http://localhost:3004
+        VITE_ADMIN_SERVICE_URL: http://localhost:3005
+    container_name: finpilot-client
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - auth-service
+      - account-service
+      - transaction-service
+      - portfolio-service
+      - admin-service
+
+volumes:
+  mysql-data:
+  redis-data:
+  rabbitmq-data:
+  mongo-data:

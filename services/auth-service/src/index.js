@@ -1,0 +1,30 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const morgan = require('morgan');
+const rateLimit = require('express-rate-limit');
+const { initDB } = require('./config/db');
+const { connectRabbitMQ } = require('./config/rabbitmq');
+const authRoutes = require('./routes/auth');
+
+const app = express();
+
+app.use(helmet());
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173', credentials: true }));
+app.use(morgan('combined'));
+app.use(express.json());
+
+const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100 });
+app.use('/api/auth', limiter);
+app.use('/api/auth', authRoutes);
+
+app.get('/health', (_, res) => res.json({ status: 'ok', service: 'auth-service' }));
+
+const start = async () => {
+  await initDB();
+  await connectRabbitMQ();
+  app.listen(process.env.PORT || 3001, () => console.log(`Auth service on port ${process.env.PORT || 3001}`));
+};
+
+start();
