@@ -4,6 +4,7 @@ const BASE_URLS = {
   transactions: import.meta.env.VITE_TRANSACTION_SERVICE_URL || 'http://localhost:3003',
   portfolio: import.meta.env.VITE_PORTFOLIO_SERVICE_URL || 'http://localhost:3004',
   admin: import.meta.env.VITE_ADMIN_SERVICE_URL || 'http://localhost:3005',
+  subscription: import.meta.env.VITE_SUBSCRIPTION_SERVICE_URL || 'http://localhost:3006',
 };
 
 const getToken = () => localStorage.getItem('finpilot_token');
@@ -85,4 +86,13 @@ export const adminApi = {
   updateUserStatus: (id: string, is_active: boolean) =>
     request('admin', `/api/admin/users/${id}/status`, { method: 'PUT', body: JSON.stringify({ is_active }) }),
   getLogs: () => request('admin', '/api/admin/logs'),
+};
+
+export const subscriptionApi = {
+  getPlans: () => request('subscription', '/api/subscriptions/plans'),
+  getMySubscription: () => request('subscription', '/api/subscriptions/me'),
+  createCheckout: (data: { plan_id: string; billing_cycle: 'monthly' | 'yearly' }) =>
+    request('subscription', '/api/subscriptions/checkout', { method: 'POST', body: JSON.stringify(data) }),
+  createPortalSession: () =>
+    request('subscription', '/api/subscriptions/portal', { method: 'POST' }),
 };

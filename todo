@@ -1,0 +1,6 @@
+### Setup steps for Stripe
+
+1. Add your keys to services/subscription-service/.env (see .env.example)
+2. Create products in [Stripe Dashboard](https://dashboard.stripe.com) and update the stripe_price_monthly/stripe_price_yearly columns in 
+subscription_plans
+3. For local webhook testing: stripe listen --forward-to localhost:3006/api/subscriptions/webhook

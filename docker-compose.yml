@@ -212,6 +212,31 @@ services:
       rabbitmq:
         condition: service_healthy
 
+
+  subscription-service:
+    build: ./services/subscription-service
+    container_name: finpilot-subscriptions
+    restart: unless-stopped
+    ports:
+      - "3006:3006"
+    environment:
+      PORT: 3006
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: finpilot
+      DB_PASSWORD: finpilot123
+      DB_NAME: finpilot_subscriptions
+      JWT_SECRET: finpilot_jwt_secret_2026_production_key
+      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_test_placeholder}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-whsec_placeholder}
+      CLIENT_URL: http://localhost
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
   # ─── Frontend ─────────────────────────────────────────────────────────────────
 
   client:
@@ -223,6 +248,7 @@ services:
         VITE_TRANSACTION_SERVICE_URL: http://localhost:3003
         VITE_PORTFOLIO_SERVICE_URL: http://localhost:3004
         VITE_ADMIN_SERVICE_URL: http://localhost:3005
+        VITE_SUBSCRIPTION_SERVICE_URL: http://localhost:3006
     container_name: finpilot-client
     restart: unless-stopped
     ports:

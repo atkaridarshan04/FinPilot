@@ -19,6 +19,7 @@ import Tools from "./pages/Tools";
 import Compliance from "./pages/Compliance";
 import Consent from "./pages/Consent";
 import Settings from "./pages/Settings";
+import Subscription from "./pages/Subscription";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 
@@ -125,6 +126,12 @@ const AppRoutes = () => {
       <Route path="/settings" element={
         <ProtectedRoute>
           <Settings />
+        </ProtectedRoute>
+      } />
+      
+      <Route path="/subscription" element={
+        <ProtectedRoute>
+          <Subscription />
         </ProtectedRoute>
       } />
       
