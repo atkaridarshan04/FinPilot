@@ -1,4 +1,5 @@
 import { DashboardLayout } from "@/components/DashboardLayout";
+import { SubscriptionBanner } from "@/components/SubscriptionBanner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Shield, Heart, TrendingDown, Clock } from "lucide-react";
 import { LineChart, Line, AreaChart, Area, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -29,6 +30,7 @@ const RetireeDashboard = ({ user }: Props) => {
   return (
     <DashboardLayout>
       <div className="space-y-8">
+        <SubscriptionBanner />
         <div>
           <h1 className="text-3xl font-bold text-foreground">
             Hello, {user.name}! 🌅

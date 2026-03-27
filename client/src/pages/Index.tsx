@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Shield, TrendingUp, Lock, Zap, BarChart3, Wallet } from "lucide-react";
+import { Shield, TrendingUp, Lock, Zap, BarChart3, Wallet, Check, Crown } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Index = () => {
@@ -120,6 +120,50 @@ const Index = () => {
                 </p>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+
+      {/* Pricing Section */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 flex items-center justify-center gap-2">
+              <Crown className="h-8 w-8 text-yellow-500" /> Simple, Transparent Pricing
+            </h2>
+            <p className="text-lg text-muted-foreground">Start free, upgrade when you need more</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {[
+              { name: 'Free', price: '$0', desc: 'Forever free', features: ['Basic dashboard', 'Up to 2 accounts', '30-day history', 'Basic insights'], highlight: false },
+              { name: 'Pro', price: '$9.99', desc: '/month', features: ['Unlimited accounts', '1-year history', 'Advanced insights', 'Debt planner', 'Portfolio tracking'], highlight: true },
+              { name: 'Premium', price: '$24.99', desc: '/month', features: ['Everything in Pro', 'Unlimited history', 'AI recommendations', 'Tax reports', 'Dedicated advisor'], highlight: false },
+            ].map((plan) => (
+              <Card key={plan.name} className={plan.highlight ? 'border-primary ring-2 ring-primary shadow-elevated' : 'shadow-card'}>
+                <div className="p-6 space-y-4">
+                  {plan.highlight && (
+                    <div className="text-center">
+                      <span className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full">Most Popular</span>
+                    </div>
+                  )}
+                  <div>
+                    <h3 className="text-xl font-bold text-foreground">{plan.name}</h3>
+                    <p className="mt-1"><span className="text-3xl font-bold text-foreground">{plan.price}</span><span className="text-muted-foreground text-sm ml-1">{plan.desc}</span></p>
+                  </div>
+                  <ul className="space-y-2">
+                    {plan.features.map(f => (
+                      <li key={f} className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Check className="h-4 w-4 text-green-500 shrink-0" />{f}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button asChild className="w-full" variant={plan.highlight ? 'default' : 'outline'}>
+                    <Link to="/login">Get Started</Link>
+                  </Button>
+                </div>
+              </Card>
+            ))}
           </div>
         </div>
       </section>

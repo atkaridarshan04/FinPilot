@@ -5,7 +5,8 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { User, Bell, Lock, Smartphone, Moon, Sun, Loader2 } from "lucide-react";
+import { User, Bell, Lock, Smartphone, Moon, Sun, Loader2, Crown } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useTheme } from "next-themes";
 import { useAuth } from "@/contexts/AuthContext";
 import { authApi } from "@/api";
@@ -174,6 +175,22 @@ const Settings = () => {
               <div><Label>Auto-refresh Dashboard</Label><p className="text-sm text-muted-foreground">Daily at 06:00 IST</p></div>
               <Switch checked={settings.auto_refresh} onCheckedChange={() => toggle('auto_refresh')} />
             </div>
+          </CardContent>
+        </Card>
+
+        <Card className="shadow-card">
+          <CardHeader>
+            <div className="flex items-center gap-2"><Crown className="h-5 w-5 text-yellow-500" /><CardTitle>Subscription</CardTitle></div>
+            <CardDescription>Your current plan and billing</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <p className="font-semibold text-foreground text-lg">Manage your plan</p>
+              <p className="text-sm text-muted-foreground">View plans, billing and upgrade options</p>
+            </div>
+            <Button asChild variant="outline">
+              <Link to="/subscription">Manage Subscription</Link>
+            </Button>
           </CardContent>
         </Card>
       </div>

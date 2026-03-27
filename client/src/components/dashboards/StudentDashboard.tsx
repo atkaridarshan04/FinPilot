@@ -1,4 +1,5 @@
 import { DashboardLayout } from "@/components/DashboardLayout";
+import { SubscriptionBanner } from "@/components/SubscriptionBanner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PiggyBank, Target, TrendingUp, BookOpen } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from "recharts";
@@ -15,6 +16,7 @@ const StudentDashboard = ({ user }: Props) => {
   return (
     <DashboardLayout>
       <div className="space-y-8">
+        <SubscriptionBanner />
         <div>
           <h1 className="text-3xl font-bold text-foreground">
             Good morning, {user.name}! 📚

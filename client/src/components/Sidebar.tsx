@@ -17,7 +17,6 @@ const navigationItems = [
   { title: "Tools", path: "/tools", icon: Calculator },
   { title: "Compliance", path: "/compliance", icon: FileCheck },
   { title: "Consent Center", path: "/consent", icon: Shield },
-  { title: "Subscription", path: "/subscription", icon: Crown },
   { title: "Settings", path: "/settings", icon: Settings },
 ];
 
@@ -50,7 +49,6 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
             <span className="font-bold text-sidebar-foreground">FinPilot</span>
           </div>
         )}
-        {/* Desktop collapse toggle */}
         <Button
           variant="ghost"
           size="icon"
@@ -59,7 +57,6 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
         >
           <Menu className="h-5 w-5" />
         </Button>
-        {/* Mobile close button */}
         <Button
           variant="ghost"
           size="icon"
@@ -101,6 +98,16 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
             {!collapsed && <span className="text-sm">{item.title}</span>}
           </NavLink>
         ))}
+        {/* Subscription — always visible for every role */}
+        <NavLink
+          to="/subscription"
+          onClick={onMobileClose}
+          className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent transition-colors"
+          activeClassName="bg-sidebar-accent text-sidebar-primary font-medium"
+        >
+          <Crown className="h-5 w-5 shrink-0" />
+          {!collapsed && <span className="text-sm">Subscription</span>}
+        </NavLink>
       </nav>
 
       {/* Footer */}
@@ -127,7 +134,6 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
 
   return (
     <>
-      {/* Desktop sidebar */}
       <aside
         className={cn(
           "fixed left-0 top-0 h-screen bg-sidebar border-r border-sidebar-border transition-all duration-300 z-50 hidden md:block",
@@ -137,15 +143,10 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
         {sidebarContent}
       </aside>
 
-      {/* Mobile overlay */}
       {mobileOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 md:hidden"
-          onClick={onMobileClose}
-        />
+        <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={onMobileClose} />
       )}
 
-      {/* Mobile drawer */}
       <aside
         className={cn(
           "fixed left-0 top-0 h-screen w-64 bg-sidebar border-r border-sidebar-border transition-transform duration-300 z-50 md:hidden",
