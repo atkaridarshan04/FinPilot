@@ -16,7 +16,7 @@
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
     "mysql2": "^3.9.2",
-    "stripe": "^14.21.0"
+    "razorpay": "^2.9.2"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

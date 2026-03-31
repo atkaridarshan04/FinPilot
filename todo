@@ -1,6 +1,41 @@
-### Setup steps for Stripe
+## Third-Party Setup Required
 
-1. Add your keys to services/subscription-service/.env (see .env.example)
-2. Create products in [Stripe Dashboard](https://dashboard.stripe.com) and update the stripe_price_monthly/stripe_price_yearly columns in 
-subscription_plans
-3. For local webhook testing: stripe listen --forward-to localhost:3006/api/subscriptions/webhook
+### 1. Gmail SMTP (for OTP emails) — auth-service
+You need a Gmail App Password (not your regular password):
+1. Go to https://myaccount.google.com/security
+2. Enable 2-Step Verification
+3. Go to App Passwords → generate one for "Mail"
+4. Use that 16-char password as SMTP_PASS
+
+### 2. Razorpay (for subscriptions) — subscription-service
+1. Create account at https://dashboard.razorpay.com
+2. Go to Settings → API Keys → Generate Test Key
+3. Copy Key ID (rzp_test_...) and Key Secret
+
+No webhook setup needed — payment is verified server-side via signature.
+
+---
+
+## Root .env File to Create
+
+Create /FinPilot/.env (read by docker-compose):
+
+  SMTP_HOST=smtp.gmail.com
+  SMTP_PORT=587
+  SMTP_USER=your_email@gmail.com
+  SMTP_PASS=your_gmail_app_password
+
+  RAZORPAY_KEY_ID=rzp_test_your_key_id
+  RAZORPAY_KEY_SECRET=your_key_secret
+
+---
+
+## Summary
+
+| Thing                              | Status                        |
+|------------------------------------|-------------------------------|
+| MySQL, Redis, RabbitMQ, MongoDB    | ✅ Docker handles it          |
+| JWT secret                         | ✅ Hardcoded in compose       |
+| Gmail SMTP                         | ❌ Need your credentials      |
+| Razorpay keys                      | ❌ Need account + keys        |
+| Root .env file                     | ❌ Doesn't exist yet          |

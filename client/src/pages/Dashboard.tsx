@@ -4,23 +4,27 @@ import { transactionApi, portfolioApi, accountApi } from '@/api';
 import DashboardFactory from '@/components/dashboards/DashboardFactory';
 import { Loader2 } from 'lucide-react';
 
-// Seeds all data for a new user on first login, then renders the dashboard
 const Dashboard = () => {
   const { user } = useAuth();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (!user) return;
-    const seed = async () => {
-      // allSettled so a "already seeded" 200 or any error doesn't block the dashboard
-      await Promise.allSettled([
-        transactionApi.seed(),
-        portfolioApi.seed(user.role),
-        accountApi.seedConsents(),
-      ]);
+
+    const seedKey = `finpilot_seeded_${user.id}`;
+    if (localStorage.getItem(seedKey)) {
       setReady(true);
-    };
-    seed();
+      return;
+    }
+
+    Promise.allSettled([
+      transactionApi.seed(),
+      portfolioApi.seed(user.role),
+      accountApi.seedConsents(),
+    ]).then(() => {
+      localStorage.setItem(seedKey, 'true');
+      setReady(true);
+    });
   }, [user?.id]);
 
   if (!ready) {

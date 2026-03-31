@@ -1,7 +1,85 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
+const nodemailer = require('nodemailer');
 const { pool } = require('../config/db');
 const { publish } = require('../config/rabbitmq');
+
+const mailer = nodemailer.createTransport({
+  host: process.env.SMTP_HOST || 'smtp.gmail.com',
+  port: parseInt(process.env.SMTP_PORT || '587'),
+  secure: false,
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
+  },
+});
+
+const generateOtp = () => Math.floor(100000 + Math.random() * 900000).toString();
+
+const sendOtp = async (req, res) => {
+  const { email } = req.body;
+  if (!email) return res.status(400).json({ error: 'Email is required' });
+
+  try {
+    const otp = generateOtp();
+    const otpHash = await bcrypt.hash(otp, 10);
+    const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
+
+    // Invalidate previous OTPs for this email
+    await pool.execute('UPDATE otp_verifications SET used = TRUE WHERE email = ?', [email]);
+
+    await pool.execute(
+      'INSERT INTO otp_verifications (email, otp_hash, expires_at) VALUES (?, ?, ?)',
+      [email, otpHash, expiresAt]
+    );
+
+    await mailer.sendMail({
+      from: `"FinPilot" <${process.env.SMTP_USER}>`,
+      to: email,
+      subject: 'Your FinPilot Verification Code',
+      html: `
+        <div style="font-family:sans-serif;max-width:400px;margin:auto">
+          <h2>Email Verification</h2>
+          <p>Your one-time verification code is:</p>
+          <h1 style="letter-spacing:8px;color:#6366f1">${otp}</h1>
+          <p>This code expires in <strong>10 minutes</strong>.</p>
+          <p style="color:#888;font-size:12px">If you didn't request this, please ignore this email.</p>
+        </div>
+      `,
+    });
+
+    res.json({ message: 'OTP sent to email' });
+  } catch (err) {
+    console.error('[OTP] Send error:', err);
+    res.status(500).json({ error: 'Failed to send OTP' });
+  }
+};
+
+const verifyOtp = async (req, res) => {
+  const { email, otp } = req.body;
+  if (!email || !otp) return res.status(400).json({ error: 'Email and OTP are required' });
+
+  try {
+    const [rows] = await pool.execute(
+      'SELECT * FROM otp_verifications WHERE email = ? AND used = FALSE AND expires_at > NOW() ORDER BY created_at DESC LIMIT 1',
+      [email]
+    );
+
+    if (!rows.length) return res.status(400).json({ error: 'OTP expired or not found' });
+
+    const valid = await bcrypt.compare(otp, rows[0].otp_hash);
+    if (!valid) return res.status(400).json({ error: 'Invalid OTP' });
+
+    await pool.execute('UPDATE otp_verifications SET used = TRUE WHERE id = ?', [rows[0].id]);
+    await pool.execute('UPDATE users SET is_verified = TRUE WHERE email = ?', [email]);
+
+    res.json({ message: 'Email verified successfully' });
+  } catch (err) {
+    console.error('[OTP] Verify error:', err);
+    res.status(500).json({ error: 'OTP verification failed' });
+  }
+};
 
 const register = async (req, res) => {
   const { email, password, name, role } = req.body;
@@ -10,7 +88,7 @@ const register = async (req, res) => {
     if (existing.length) return res.status(409).json({ error: 'Email already registered' });
 
     const hash = await bcrypt.hash(password, 12);
-    const [result] = await pool.execute(
+    await pool.execute(
       'INSERT INTO users (email, name, password_hash, role) VALUES (?, ?, ?, ?)',
       [email, name, hash, role || 'professional']
     );
@@ -20,18 +98,9 @@ const register = async (req, res) => {
 
     await pool.execute('INSERT INTO user_settings (user_id) VALUES (?)', [user.id]);
 
-    const token = jwt.sign(
-      { id: user.id, email: user.email, role: user.role },
-      process.env.JWT_SECRET,
-      { expiresIn: process.env.JWT_EXPIRES_IN }
-    );
-
     publish('user.registered', { userId: user.id, email: user.email, name: user.name, role: user.role });
 
-    res.status(201).json({
-      token,
-      user: { id: user.id, email: user.email, name: user.name, role: user.role, isActive: user.is_active, createdAt: user.created_at }
-    });
+    res.status(201).json({ message: 'Registration successful. Please verify your email.' });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Registration failed' });
@@ -47,6 +116,8 @@ const login = async (req, res) => {
     const user = rows[0];
     const valid = await bcrypt.compare(password, user.password_hash);
     if (!valid) return res.status(401).json({ error: 'Invalid credentials' });
+
+    if (!user.is_verified) return res.status(403).json({ error: 'Email not verified', requiresVerification: true });
 
     await pool.execute('UPDATE users SET last_login = NOW() WHERE id = ?', [user.id]);
 
@@ -84,7 +155,7 @@ const getMe = async (req, res) => {
 };
 
 const updateProfile = async (req, res) => {
-  const { name, phone, pan } = req.body;
+  const { name } = req.body;
   try {
     await pool.execute('UPDATE users SET name = ? WHERE id = ?', [name, req.user.id]);
     res.json({ message: 'Profile updated' });
@@ -120,4 +191,4 @@ const changePassword = async (req, res) => {
   }
 };
 
-module.exports = { register, login, getMe, updateProfile, updateSettings, changePassword };
+module.exports = { register, login, getMe, updateProfile, updateSettings, changePassword, sendOtp, verifyOtp };

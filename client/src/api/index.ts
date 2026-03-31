@@ -30,6 +30,10 @@ export const authApi = {
     request('auth', '/api/auth/login', { method: 'POST', body: JSON.stringify(data) }),
   register: (data: { email: string; password: string; name: string; role: string }) =>
     request('auth', '/api/auth/register', { method: 'POST', body: JSON.stringify(data) }),
+  sendOtp: (email: string) =>
+    request('auth', '/api/auth/send-otp', { method: 'POST', body: JSON.stringify({ email }) }),
+  verifyOtp: (email: string, otp: string) =>
+    request('auth', '/api/auth/verify-otp', { method: 'POST', body: JSON.stringify({ email, otp }) }),
   getMe: () => request('auth', '/api/auth/me'),
   updateProfile: (data: { name: string }) =>
     request('auth', '/api/auth/profile', { method: 'PUT', body: JSON.stringify(data) }),
@@ -93,6 +97,13 @@ export const subscriptionApi = {
   getMySubscription: () => request('subscription', '/api/subscriptions/me'),
   createCheckout: (data: { plan_id: string; billing_cycle: 'monthly' | 'yearly' }) =>
     request('subscription', '/api/subscriptions/checkout', { method: 'POST', body: JSON.stringify(data) }),
-  createPortalSession: () =>
-    request('subscription', '/api/subscriptions/portal', { method: 'POST' }),
+  verifyPayment: (data: {
+    razorpay_order_id: string;
+    razorpay_payment_id: string;
+    razorpay_signature: string;
+    plan_id: string;
+    billing_cycle: string;
+  }) => request('subscription', '/api/subscriptions/verify', { method: 'POST', body: JSON.stringify(data) }),
+  cancelSubscription: () =>
+    request('subscription', '/api/subscriptions/cancel', { method: 'POST' }),
 };

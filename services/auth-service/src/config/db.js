@@ -13,6 +13,7 @@ const pool = mysql.createPool({
 
 const initDB = async () => {
   const conn = await pool.getConnection();
+
   await conn.execute(`
     CREATE TABLE IF NOT EXISTS users (
       id VARCHAR(36) PRIMARY KEY DEFAULT (UUID()),
@@ -21,6 +22,7 @@ const initDB = async () => {
       password_hash VARCHAR(255) NOT NULL,
       role ENUM('student','professional','high_networth','retiree','admin') NOT NULL DEFAULT 'professional',
       is_active BOOLEAN DEFAULT TRUE,
+      is_verified BOOLEAN DEFAULT FALSE,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
       last_login TIMESTAMP NULL,
       INDEX idx_email (email)
@@ -40,6 +42,21 @@ const initDB = async () => {
       FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     )
   `);
+
+  await conn.execute(`
+    CREATE TABLE IF NOT EXISTS otp_verifications (
+      id VARCHAR(36) PRIMARY KEY DEFAULT (UUID()),
+      email VARCHAR(255) NOT NULL,
+      otp_hash VARCHAR(255) NOT NULL,
+      expires_at TIMESTAMP NOT NULL,
+      used BOOLEAN DEFAULT FALSE,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_otp_email (email)
+    )
+  `);
+
+  // Add is_verified column to existing tables if missing
+  await conn.execute(`ALTER TABLE users ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT FALSE`).catch(() => {});
 
   conn.release();
 };

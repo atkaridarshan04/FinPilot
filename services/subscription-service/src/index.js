@@ -14,8 +14,6 @@ app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173', credentials: true }));
 app.use(morgan('combined'));
 
-// Stripe webhook needs raw body — must be before express.json()
-app.use('/api/subscriptions/webhook', express.raw({ type: 'application/json' }));
 app.use(express.json());
 
 app.use('/api/subscriptions', rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));

@@ -65,20 +65,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const register = async (data: RegisterData) => {
-    dispatch({ type: 'LOGIN_START' });
-    try {
-      const { token, user } = await authApi.register({
-        email: data.email,
-        password: data.password,
-        name: data.name,
-        role: data.role,
-      });
-      localStorage.setItem('finpilot_token', token);
-      dispatch({ type: 'LOGIN_SUCCESS', payload: user });
-    } catch (error) {
-      dispatch({ type: 'LOGIN_ERROR' });
-      throw error;
-    }
+    // Do NOT set token or authenticate — user must verify OTP first
+    await authApi.register({
+      email: data.email,
+      password: data.password,
+      name: data.name,
+      role: data.role,
+    });
   };
 
   const logout = () => {
