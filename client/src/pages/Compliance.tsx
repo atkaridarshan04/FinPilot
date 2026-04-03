@@ -30,7 +30,7 @@ const Compliance = () => {
         </div>
 
         {/* Overall Status */}
-        <Card className="shadow-card border-success/30 bg-success/5">
+        <Card className=" border-success/30 bg-success/5">
           <CardContent className="p-6">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center">
@@ -53,7 +53,7 @@ const Compliance = () => {
 
         {/* Current Compliance Versions */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Shield className="h-5 w-5 text-primary" />
@@ -82,7 +82,7 @@ const Compliance = () => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Shield className="h-5 w-5 text-primary" />
@@ -113,7 +113,7 @@ const Compliance = () => {
         </div>
 
         {/* Regulatory Proof Panel */}
-        <Card className="shadow-card bg-gradient-card">
+        <Card className=" bg-gradient-card">
           <CardHeader>
             <CardTitle>Regulatory Proof Panel</CardTitle>
             <CardDescription>Real-time system security and compliance verification</CardDescription>
@@ -163,7 +163,7 @@ const Compliance = () => {
         </Card>
 
         {/* Compliance Timeline */}
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <CardTitle>Compliance Update History</CardTitle>
             <CardDescription>Timeline of regulatory updates and compliance actions</CardDescription>
@@ -200,7 +200,7 @@ const Compliance = () => {
         </Card>
 
         {/* Auto-Update Information */}
-        <Card className="shadow-card border-primary/20">
+        <Card className=" border-primary/20">
           <CardContent className="p-4">
             <div className="flex items-start gap-3">
               <Clock className="h-5 w-5 text-primary shrink-0 mt-0.5" />

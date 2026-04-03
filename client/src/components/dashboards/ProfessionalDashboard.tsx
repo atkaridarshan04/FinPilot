@@ -40,7 +40,7 @@ const ProfessionalDashboard = ({ user }: Props) => {
 
         {/* Key Metrics */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Net Worth</CardTitle>
               <TrendingUp className="h-4 w-4 text-primary" />
@@ -51,7 +51,7 @@ const ProfessionalDashboard = ({ user }: Props) => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Monthly EMIs</CardTitle>
               <CreditCard className="h-4 w-4 text-warning" />
@@ -62,7 +62,7 @@ const ProfessionalDashboard = ({ user }: Props) => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Investments</CardTitle>
               <PieChart className="h-4 w-4 text-success" />
@@ -73,7 +73,7 @@ const ProfessionalDashboard = ({ user }: Props) => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Goal Progress</CardTitle>
               <Target className="h-4 w-4 text-primary" />
@@ -87,7 +87,7 @@ const ProfessionalDashboard = ({ user }: Props) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Net Worth Trend */}
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <CardTitle>Net Worth Growth</CardTitle>
             </CardHeader>
@@ -97,7 +97,7 @@ const ProfessionalDashboard = ({ user }: Props) => {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="month" />
                   <YAxis />
-                  <Tooltip formatter={(value) => [`₹${Number(value).toLocaleString()}`, 'Net Worth']} />
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(value) => [`₹${Number(value).toLocaleString()}`, 'Net Worth']} />
                   <Area type="monotone" dataKey="value" stroke="hsl(217, 91%, 60%)" fill="hsl(217, 91%, 60%)" fillOpacity={0.3} />
                 </AreaChart>
               </ResponsiveContainer>
@@ -105,7 +105,7 @@ const ProfessionalDashboard = ({ user }: Props) => {
           </Card>
 
           {/* Debt Overview */}
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <CardTitle>Debt Management</CardTitle>
             </CardHeader>
@@ -129,7 +129,7 @@ const ProfessionalDashboard = ({ user }: Props) => {
         </div>
 
         {/* Action Items */}
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <CardTitle>Action Items</CardTitle>
           </CardHeader>

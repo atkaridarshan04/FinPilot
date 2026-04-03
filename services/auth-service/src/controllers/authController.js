@@ -155,9 +155,14 @@ const getMe = async (req, res) => {
 };
 
 const updateProfile = async (req, res) => {
-  const { name } = req.body;
+  const { name, role } = req.body;
+  const validRoles = ['student', 'professional', 'high_networth', 'retiree'];
   try {
-    await pool.execute('UPDATE users SET name = ? WHERE id = ?', [name, req.user.id]);
+    if (role && validRoles.includes(role)) {
+      await pool.execute('UPDATE users SET name = ?, role = ? WHERE id = ?', [name, role, req.user.id]);
+    } else {
+      await pool.execute('UPDATE users SET name = ? WHERE id = ?', [name, req.user.id]);
+    }
     res.json({ message: 'Profile updated' });
   } catch (err) {
     res.status(500).json({ error: 'Update failed' });

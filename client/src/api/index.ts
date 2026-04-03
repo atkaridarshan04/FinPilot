@@ -106,4 +106,6 @@ export const subscriptionApi = {
   }) => request('subscription', '/api/subscriptions/verify', { method: 'POST', body: JSON.stringify(data) }),
   cancelSubscription: () =>
     request('subscription', '/api/subscriptions/cancel', { method: 'POST' }),
+  resumeSubscription: () =>
+    request('subscription', '/api/subscriptions/resume', { method: 'POST' }),
 };

@@ -11,12 +11,12 @@ const subscriptionRoutes = require('./routes/subscription');
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173', credentials: true }));
+app.use(cors({ origin: true, credentials: true }));
 app.use(morgan('combined'));
 
 app.use(express.json());
 
-app.use('/api/subscriptions', rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));
+app.use('/api/subscriptions', rateLimit({ windowMs: 60 * 1000, max: 60, skip: (req) => req.path === '/health' }));
 app.use('/api/subscriptions', subscriptionRoutes);
 
 app.get('/health', (_, res) => res.json({ status: 'ok', service: 'subscription-service' }));

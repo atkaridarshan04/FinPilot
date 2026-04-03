@@ -61,7 +61,7 @@ const Admin = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Total Users</CardTitle>
               <Users className="h-4 w-4 text-primary" />
@@ -71,7 +71,7 @@ const Admin = () => {
               <p className="text-xs text-success">+{stats.new_this_month || 0} this month</p>
             </CardContent>
           </Card>
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">System Uptime</CardTitle>
               <Activity className="h-4 w-4 text-success" />
@@ -81,7 +81,7 @@ const Admin = () => {
               <p className="text-xs text-success">Last 30 days</p>
             </CardContent>
           </Card>
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Compliance Status</CardTitle>
               <Shield className="h-4 w-4 text-success" />
@@ -91,7 +91,7 @@ const Admin = () => {
               <p className="text-xs text-success">All checks passed</p>
             </CardContent>
           </Card>
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Active Alerts</CardTitle>
               <AlertTriangle className="h-4 w-4 text-warning" />
@@ -104,7 +104,7 @@ const Admin = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader><CardTitle>User Distribution by Role</CardTitle></CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
@@ -112,12 +112,12 @@ const Admin = () => {
                   <Pie data={pieData} cx="50%" cy="50%" innerRadius={60} outerRadius={100} dataKey="value">
                     {pieData.map((_: any, i: number) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
                   </Pie>
-                  <Tooltip formatter={(v) => [`${v} users`, 'Count']} />
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(v) => [`${v} users`, 'Count']} />
                 </PieChart>
               </ResponsiveContainer>
             </CardContent>
           </Card>
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader><CardTitle>Recent System Activity</CardTitle></CardHeader>
             <CardContent>
               <div className="space-y-3">
@@ -135,7 +135,7 @@ const Admin = () => {
           </Card>
         </div>
 
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader><CardTitle>Recent User Registrations</CardTitle></CardHeader>
           <CardContent>
             <Table>

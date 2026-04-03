@@ -111,7 +111,7 @@ const CryptoWallet = () => {
       </div>
 
       {/* Total Value */}
-      <Card className="shadow-card">
+      <Card className="">
         <CardContent className="pt-6">
           <div className="text-center">
             <h3 className="text-3xl font-bold text-foreground">₹{totalValueINR.toLocaleString()}</h3>
@@ -127,7 +127,7 @@ const CryptoWallet = () => {
       {/* Wallet List */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {cryptoWallets.map((wallet) => (
-          <Card key={wallet.id} className="shadow-card">
+          <Card key={wallet.id} className="">
             <CardHeader className="pb-3">
               <div className="flex justify-between items-center">
                 <CardTitle className="text-lg flex items-center gap-2">
@@ -177,7 +177,7 @@ const CryptoWallet = () => {
       </div>
 
       {/* Recent Transactions */}
-      <Card className="shadow-card">
+      <Card className="">
         <CardHeader>
           <CardTitle>Recent Transactions</CardTitle>
         </CardHeader>
@@ -227,7 +227,7 @@ const CryptoWallet = () => {
       </Card>
 
       {/* Compliance Notice */}
-      <Card className="shadow-card border-primary/20">
+      <Card className=" border-primary/20">
         <CardContent className="pt-6">
           <div className="text-center text-sm text-muted-foreground">
             <p className="font-medium text-primary mb-2">Crypto Asset Compliance</p>

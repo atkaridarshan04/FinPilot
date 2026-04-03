@@ -1,15 +1,12 @@
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { ReactNode } from "react";
 
-interface ThemeProviderProps {
-  children: ReactNode;
-}
-
-export function ThemeProvider({ children }: ThemeProviderProps) {
+export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
-    <NextThemesProvider 
-      attribute="class" 
-      defaultTheme="light" 
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme="dark"
+      forcedTheme="dark"
       enableSystem={false}
       storageKey="finpilot-theme"
     >

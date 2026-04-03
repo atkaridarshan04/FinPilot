@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { PaywallGate } from '@/components/PaywallGate';
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +11,20 @@ import { AlertCircle, Calculator, Target, Loader2 } from "lucide-react";
 import { Cell, Pie, PieChart as RechartsPie, ResponsiveContainer, Tooltip } from "recharts";
 import { toast } from "sonner";
 import { portfolioApi } from "@/api";
+
+
+const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, name, percent }: any) => {
+  const RADIAN = Math.PI / 180;
+  const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+  const x = cx + radius * Math.cos(-midAngle * RADIAN);
+  const y = cy + radius * Math.sin(-midAngle * RADIAN);
+  if (percent < 0.05) return null;
+  return (
+    <text x={x} y={y} fill="white" textAnchor="middle" dominantBaseline="central" fontSize={11} fontWeight={600}>
+      {name}
+    </text>
+  );
+};
 
 const Portfolio = () => {
   const [allocations, setAllocations] = useState<any[]>([]);
@@ -62,6 +77,7 @@ const Portfolio = () => {
   if (loading) return <DashboardLayout><div className="flex items-center justify-center h-64"><Loader2 className="h-8 w-8 animate-spin" /></div></DashboardLayout>;
 
   return (
+    <PaywallGate required="pro" feature="Portfolio management">
     <DashboardLayout>
       <div className="space-y-8">
         <div>
@@ -128,7 +144,7 @@ const Portfolio = () => {
                       <Pie data={allocations.map(a => ({ name: a.asset_class, value: Number(a.current_percent), fill: a.color }))} cx="50%" cy="50%" innerRadius={60} outerRadius={120} dataKey="value">
                         {allocations.map((a, i) => <Cell key={i} fill={a.color} />)}
                       </Pie>
-                      <Tooltip formatter={(v) => [`${v}%`, 'Allocation']} />
+                      <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(v) => [`${v}%`, 'Allocation']} />
                     </RechartsPie>
                   </ResponsiveContainer>
                 </CardContent>
@@ -191,7 +207,7 @@ const Portfolio = () => {
                         <Pie data={simulatorData} cx="50%" cy="50%" innerRadius={50} outerRadius={100} dataKey="value">
                           {simulatorData.map((e, i) => <Cell key={i} fill={e.color} />)}
                         </Pie>
-                        <Tooltip formatter={(v) => [`${v}%`, 'Allocation']} />
+                        <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(v) => [`${v}%`, 'Allocation']} />
                       </RechartsPie>
                     </ResponsiveContainer>
                     {simulationResults.expectedReturn > 0 && (
@@ -222,6 +238,7 @@ const Portfolio = () => {
         </Tabs>
       </div>
     </DashboardLayout>
+    </PaywallGate>
   );
 };
 

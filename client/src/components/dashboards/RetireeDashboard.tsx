@@ -42,7 +42,7 @@ const RetireeDashboard = ({ user }: Props) => {
 
         {/* Key Metrics */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Portfolio Value</CardTitle>
               <Shield className="h-4 w-4 text-primary" />
@@ -53,7 +53,7 @@ const RetireeDashboard = ({ user }: Props) => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Monthly Income</CardTitle>
               <Heart className="h-4 w-4 text-success" />
@@ -64,7 +64,7 @@ const RetireeDashboard = ({ user }: Props) => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Withdrawal Rate</CardTitle>
               <TrendingDown className="h-4 w-4 text-success" />
@@ -75,7 +75,7 @@ const RetireeDashboard = ({ user }: Props) => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Portfolio Longevity</CardTitle>
               <Clock className="h-4 w-4 text-primary" />
@@ -89,7 +89,7 @@ const RetireeDashboard = ({ user }: Props) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Monthly Withdrawals */}
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <CardTitle>Monthly Withdrawals & Balance</CardTitle>
             </CardHeader>
@@ -98,7 +98,7 @@ const RetireeDashboard = ({ user }: Props) => {
                 <AreaChart data={withdrawalData}>
                   <XAxis dataKey="month" />
                   <YAxis />
-                  <Tooltip formatter={(value, name) => [
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(value, name) => [
                     name === 'withdrawal' ? `₹${Number(value).toLocaleString()}` : `₹${(Number(value) / 100000).toFixed(1)}L`,
                     name === 'withdrawal' ? 'Withdrawal' : 'Balance'
                   ]} />
@@ -110,7 +110,7 @@ const RetireeDashboard = ({ user }: Props) => {
           </Card>
 
           {/* Longevity Projection */}
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <CardTitle>Portfolio Longevity Projection</CardTitle>
             </CardHeader>
@@ -119,7 +119,7 @@ const RetireeDashboard = ({ user }: Props) => {
                 <LineChart data={longevityData}>
                   <XAxis dataKey="year" />
                   <YAxis />
-                  <Tooltip formatter={(value) => [`₹${(Number(value) / 100000).toFixed(1)}L`, 'Portfolio Value']} />
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(value) => [`₹${(Number(value) / 100000).toFixed(1)}L`, 'Portfolio Value']} />
                   <Line 
                     type="monotone" 
                     dataKey="balance" 
@@ -135,7 +135,7 @@ const RetireeDashboard = ({ user }: Props) => {
 
         {/* Health & Lifestyle */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <CardTitle>Income Sources</CardTitle>
             </CardHeader>
@@ -161,7 +161,7 @@ const RetireeDashboard = ({ user }: Props) => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <CardTitle>Expense Tracking</CardTitle>
             </CardHeader>
@@ -187,7 +187,7 @@ const RetireeDashboard = ({ user }: Props) => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <CardTitle>Safety Measures</CardTitle>
             </CardHeader>
@@ -211,7 +211,7 @@ const RetireeDashboard = ({ user }: Props) => {
         </div>
 
         {/* Recommendations */}
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <CardTitle>Personalized Recommendations</CardTitle>
           </CardHeader>

@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/dialog';
 import { Check, Crown, Loader2, Zap, AlertCircle, CheckCircle2, CreditCard } from 'lucide-react';
 import { subscriptionApi } from '@/api';
+import { useSubscription } from '@/hooks/useSubscription';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 
@@ -29,13 +30,14 @@ const planRing: Record<string, string> = {
 };
 
 const Subscription = () => {
+  const { refetch: refetchSub } = useSubscription();
   const [searchParams, setSearchParams] = useSearchParams();
   const [mySub, setMySub] = useState<{
-    plan_name: string; status: string; razorpay_payment_id?: string; current_period_end?: string;
+    plan_id?: string; plan_name: string; status: string; razorpay_payment_id?: string; current_period_end?: string;
   } | null>(null);
   const planName = mySub?.plan_name ?? 'Free';
   const status = mySub?.status ?? 'free';
-  const hasPaidSub = mySub?.razorpay_payment_id != null;
+  const hasPaidSub = mySub?.razorpay_payment_id != null || status === 'cancelled';
   const currentPeriodEnd = mySub?.current_period_end ?? null;
 
   const [plans, setPlans] = useState<Plan[]>([]);
@@ -165,12 +167,31 @@ const Subscription = () => {
                 )}
               </div>
             </div>
-            {hasPaidSub && (
-              <Button variant="outline" onClick={handleCancelSubscription} disabled={!!actionLoading}>
-                {actionLoading === 'cancel' && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
-                Cancel Subscription
-              </Button>
-            )}
+            <div className="flex gap-2">
+              {hasPaidSub && status !== 'cancelled' && (
+                <Button variant="outline" onClick={handleCancelSubscription} disabled={!!actionLoading}>
+                  {actionLoading === 'cancel' && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+                  Cancel Subscription
+                </Button>
+              )}
+              {status === 'cancelled' && mySub?.plan_id && mySub.plan_id !== 'plan_free' && (
+                <Button onClick={async () => {
+                  setActionLoading('resume');
+                  try {
+                    await subscriptionApi.resumeSubscription();
+                    toast.success('Subscription resumed!');
+                    refetchSub();
+                    refresh();
+                  } catch (err: any) {
+                    toast.error(err.message || 'Failed to resume subscription');
+                    setActionLoading(null);
+                  }
+                }} disabled={!!actionLoading}>
+                  {actionLoading === 'resume' ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                  Resume Subscription
+                </Button>
+              )}
+            </div>
           </CardContent>
         </Card>
 
@@ -225,7 +246,7 @@ const Subscription = () => {
               const savings = getSavings(plan);
 
               return (
-                <Card key={plan.id} className={cn('relative transition-shadow hover:shadow-elevated', planRing[plan.name])}>
+                <Card key={plan.id} className={cn('relative transition-shadow hover:', planRing[plan.name])}>
                   {plan.name === 'Pro' && (
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
                       <Badge className="bg-primary text-primary-foreground px-3 shadow">
@@ -251,7 +272,7 @@ const Subscription = () => {
                         </span>
                       )}
                       {billing === 'yearly' && price > 0 && savings > 0 && (
-                        <p className="text-xs text-green-600 dark:text-green-400 mt-1">Save {savings}% vs monthly</p>
+                        <p className="text-xs text-green-600  mt-1">Save {savings}% vs monthly</p>
                       )}
                     </CardDescription>
                   </CardHeader>

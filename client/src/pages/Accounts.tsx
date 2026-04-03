@@ -113,7 +113,7 @@ const Accounts = () => {
 
           <TabsContent value="traditional" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card className="shadow-card hover:shadow-elevated transition-shadow">
+              <Card className=" hover: transition-shadow">
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <CardTitle className="text-sm font-medium text-muted-foreground">Total Balance</CardTitle>
                   <Wallet className="h-4 w-4 text-primary" />
@@ -123,7 +123,7 @@ const Accounts = () => {
                   <p className="text-xs text-success">Across all accounts</p>
                 </CardContent>
               </Card>
-              <Card className="shadow-card hover:shadow-elevated transition-shadow">
+              <Card className=" hover: transition-shadow">
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <CardTitle className="text-sm font-medium text-muted-foreground">Active Accounts</CardTitle>
                   <Building2 className="h-4 w-4 text-success" />
@@ -133,7 +133,7 @@ const Accounts = () => {
                   <p className="text-xs text-muted-foreground">Connected banks</p>
                 </CardContent>
               </Card>
-              <Card className="shadow-card hover:shadow-elevated transition-shadow">
+              <Card className=" hover: transition-shadow">
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <CardTitle className="text-sm font-medium text-muted-foreground">Total Accounts</CardTitle>
                   <IndianRupee className="h-4 w-4 text-success" />
@@ -143,7 +143,7 @@ const Accounts = () => {
                   <p className="text-xs text-muted-foreground">All linked accounts</p>
                 </CardContent>
               </Card>
-              <Card className="shadow-card hover:shadow-elevated transition-shadow">
+              <Card className=" hover: transition-shadow">
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <CardTitle className="text-sm font-medium text-muted-foreground">Foreign Currency</CardTitle>
                   <DollarSign className="h-4 w-4 text-warning" />
@@ -155,7 +155,7 @@ const Accounts = () => {
               </Card>
             </div>
 
-            <Card className="shadow-card">
+            <Card className="">
               <CardHeader>
                 <CardTitle>Connected Accounts</CardTitle>
                 <CardDescription>Your linked bank accounts and their current balances</CardDescription>
@@ -201,7 +201,7 @@ const Accounts = () => {
               </CardContent>
             </Card>
 
-            <Card className="shadow-card">
+            <Card className="">
               <CardHeader>
                 <CardTitle>Recent Transactions</CardTitle>
                 <CardDescription>Latest transactions across all your accounts</CardDescription>

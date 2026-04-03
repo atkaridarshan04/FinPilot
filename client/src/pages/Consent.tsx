@@ -42,7 +42,7 @@ const Consent = () => {
           <p className="text-muted-foreground mt-1">Manage your data sharing preferences and privacy settings</p>
         </div>
 
-        <Card className="shadow-card border-primary/20">
+        <Card className=" border-primary/20">
           <CardHeader>
             <div className="flex items-center gap-2"><Shield className="h-6 w-6 text-primary" /><CardTitle>Your Privacy, Your Control</CardTitle></div>
             <CardDescription>We use the RBI-approved Account Aggregator framework to securely access your financial data.</CardDescription>
@@ -63,7 +63,7 @@ const Consent = () => {
           <h2 className="text-2xl font-bold text-foreground">Active Consents</h2>
           {consents.length === 0 && <p className="text-muted-foreground">No consents found.</p>}
           {consents.map((consent) => (
-            <Card key={consent.id} className={`shadow-card ${consent.status === 'revoked' ? 'opacity-60' : ''}`}>
+            <Card key={consent.id} className={` ${consent.status === 'revoked' ? 'opacity-60' : ''}`}>
               <CardHeader>
                 <div className="flex items-start justify-between">
                   <div>
@@ -92,7 +92,7 @@ const Consent = () => {
           ))}
         </div>
 
-        <Card className="shadow-card border-warning/20 bg-warning/5">
+        <Card className=" border-warning/20 bg-warning/5">
           <CardHeader>
             <div className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-warning" /><CardTitle>Important Security Notice</CardTitle></div>
           </CardHeader>

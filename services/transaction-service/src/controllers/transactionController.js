@@ -60,12 +60,14 @@ const getTransactions = async (req, res) => {
   }
 
   const countQuery = query.replace('SELECT *', 'SELECT COUNT(*) as total');
-  query += ' ORDER BY date DESC LIMIT ? OFFSET ?';
-  params.push(parseInt(limit), offset);
+  const countParams = [...params];
+  const limitNum = Number(limit);
+  const offsetNum = Number(offset);
+  query += ` ORDER BY date DESC LIMIT ${limitNum} OFFSET ${offsetNum}`;
 
   try {
     const [rows] = await pool.execute(query, params);
-    const [countRows] = await pool.execute(countQuery, params.slice(0, -2));
+    const [countRows] = await pool.execute(countQuery, countParams);
     res.json({ transactions: rows, total: countRows[0].total, page: parseInt(page), limit: parseInt(limit) });
   } catch (err) {
     console.error(err);

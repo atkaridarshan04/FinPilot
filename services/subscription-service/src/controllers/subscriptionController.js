@@ -68,9 +68,20 @@ const verifyPayment = (req, res) => {
 };
 
 const cancelSubscription = (req, res) => {
-  userSubs[req.user.id] = { plan_id: 'plan_free', status: 'free', billing_cycle: 'monthly', razorpay_payment_id: null };
+  const existing = userSubs[req.user.id];
+  userSubs[req.user.id] = { plan_id: existing?.plan_id || 'plan_free', status: 'cancelled', billing_cycle: existing?.billing_cycle || 'monthly', razorpay_payment_id: null };
   publish('subscription.cancelled', { userId: req.user.id });
   res.json({ success: true });
 };
 
-module.exports = { getPlans, getMySubscription, createCheckout, verifyPayment, cancelSubscription };
+const resumeSubscription = (req, res) => {
+  const existing = userSubs[req.user.id];
+  if (!existing || !['cancelled', 'active'].includes(existing.status)) {
+    return res.status(400).json({ error: 'No subscription to resume' });
+  }
+  userSubs[req.user.id] = { ...existing, status: 'active' };
+  publish('subscription.resumed', { userId: req.user.id, planId: existing.plan_id });
+  res.json({ success: true });
+};
+
+module.exports = { getPlans, getMySubscription, createCheckout, verifyPayment, cancelSubscription, resumeSubscription };

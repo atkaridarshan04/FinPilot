@@ -121,7 +121,7 @@ const Transactions = () => {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="month" />
                   <YAxis />
-                  <Tooltip formatter={(v) => [`₹${Number(v).toLocaleString()}`, '']} />
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(v) => [`₹${Number(v).toLocaleString()}`, '']} />
                   <Line type="monotone" dataKey="income" stroke="hsl(142, 71%, 45%)" name="Income" />
                   <Line type="monotone" dataKey="expenses" stroke="hsl(0, 84%, 60%)" name="Expenses" />
                 </LineChart>
@@ -136,7 +136,7 @@ const Transactions = () => {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="category" />
                   <YAxis />
-                  <Tooltip formatter={(v) => [`₹${Number(v).toLocaleString()}`, 'Amount']} />
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(v) => [`₹${Number(v).toLocaleString()}`, 'Amount']} />
                   <Bar dataKey="amount" fill="hsl(217, 91%, 60%)" />
                 </BarChart>
               </ResponsiveContainer>

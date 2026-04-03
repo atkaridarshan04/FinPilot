@@ -7,28 +7,28 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-primary">
+      <section className="relative overflow-hidden bg-card border-b border-border">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDE2YzAtNC40MTgtMy41ODItOC04LThzLTggMy41ODItOCA4YzAgNC40MTggMy41ODIgOCA4IDhzOC0zLjU4MiA4LTh6TTYwIDQ0YzAtNC40MTgtMy41ODItOC04LThzLTggMy41ODItOCA4YzAgNC40MTggMy41ODIgOCA4IDhzOC0zLjU4MiA4LTh6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-20"></div>
         <div className="container mx-auto px-4 py-20 relative z-10">
-          <div className="max-w-4xl mx-auto text-center text-white">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm mb-6">
+          <div className="max-w-4xl mx-auto text-center text-foreground">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
               <Shield className="h-4 w-4" />
               <span className="text-sm font-medium">RBI-Approved Account Aggregator Framework</span>
             </div>
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
               Your Financial Clarity,
               <br />
-              <span className="text-white/90">Automated & Secure</span>
+              <span className="text-foreground/90">Automated & Secure</span>
             </h1>
-            <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
               FinPilot brings all your financial accounts together in one secure platform. 
               Get real-time insights, smart recommendations, and complete control over your financial data.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" asChild className="bg-white text-primary hover:bg-white/90 shadow-elevated">
-                <Link to="/dashboard">Get Started</Link>
+              <Button size="lg" variant="outline" asChild>
+                <Link to="/login">Get Started</Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+              <Button size="lg" variant="outline" onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}>
                 Learn More
               </Button>
             </div>
@@ -37,7 +37,7 @@ const Index = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-background">
+      <section id="features" className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
@@ -49,7 +49,7 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card className="shadow-card hover:shadow-elevated transition-shadow">
+            <Card className=" hover: transition-shadow">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Wallet className="h-6 w-6 text-primary" />
@@ -61,7 +61,7 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="shadow-card hover:shadow-elevated transition-shadow">
+            <Card className=" hover: transition-shadow">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-lg bg-success/10 flex items-center justify-center mb-4">
                   <TrendingUp className="h-6 w-6 text-success" />
@@ -73,7 +73,7 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="shadow-card hover:shadow-elevated transition-shadow">
+            <Card className=" hover: transition-shadow">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-lg bg-warning/10 flex items-center justify-center mb-4">
                   <BarChart3 className="h-6 w-6 text-warning" />
@@ -85,7 +85,7 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="shadow-card hover:shadow-elevated transition-shadow">
+            <Card className=" hover: transition-shadow">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-lg bg-destructive/10 flex items-center justify-center mb-4">
                   <Lock className="h-6 w-6 text-destructive" />
@@ -97,7 +97,7 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="shadow-card hover:shadow-elevated transition-shadow">
+            <Card className=" hover: transition-shadow">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Shield className="h-6 w-6 text-primary" />
@@ -109,7 +109,7 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            <Card className="shadow-card hover:shadow-elevated transition-shadow">
+            <Card className=" hover: transition-shadow">
               <CardContent className="p-6">
                 <div className="w-12 h-12 rounded-lg bg-success/10 flex items-center justify-center mb-4">
                   <Zap className="h-6 w-6 text-success" />
@@ -140,7 +140,7 @@ const Index = () => {
               { name: 'Pro', price: '$9.99', desc: '/month', features: ['Unlimited accounts', '1-year history', 'Advanced insights', 'Debt planner', 'Portfolio tracking'], highlight: true },
               { name: 'Premium', price: '$24.99', desc: '/month', features: ['Everything in Pro', 'Unlimited history', 'AI recommendations', 'Tax reports', 'Dedicated advisor'], highlight: false },
             ].map((plan) => (
-              <Card key={plan.name} className={plan.highlight ? 'border-primary ring-2 ring-primary shadow-elevated' : 'shadow-card'}>
+              <Card key={plan.name} className={plan.highlight ? 'border-primary ring-2 ring-primary ' : ''}>
                 <div className="p-6 space-y-4">
                   {plan.highlight && (
                     <div className="text-center">
@@ -178,7 +178,7 @@ const Index = () => {
             <p className="text-lg text-muted-foreground mb-8">
               Join thousands of users who have automated their financial clarity with FinPilot
             </p>
-            <Button size="lg" asChild className="shadow-elevated">
+            <Button size="lg" asChild className="">
               <Link to="/dashboard">
                 <Wallet className="h-5 w-5 mr-2" />
                 Start Your Journey

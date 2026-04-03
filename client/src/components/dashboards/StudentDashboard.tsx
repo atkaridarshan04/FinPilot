@@ -28,7 +28,7 @@ const StudentDashboard = ({ user }: Props) => {
 
         {/* Key Metrics */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Total Savings</CardTitle>
               <PiggyBank className="h-4 w-4 text-primary" />
@@ -39,7 +39,7 @@ const StudentDashboard = ({ user }: Props) => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Monthly Income</CardTitle>
               <TrendingUp className="h-4 w-4 text-success" />
@@ -50,7 +50,7 @@ const StudentDashboard = ({ user }: Props) => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Savings Rate</CardTitle>
               <Target className="h-4 w-4 text-warning" />
@@ -61,7 +61,7 @@ const StudentDashboard = ({ user }: Props) => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card hover:shadow-elevated transition-shadow">
+          <Card className=" hover: transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Investment Returns</CardTitle>
               <BookOpen className="h-4 w-4 text-primary" />
@@ -75,7 +75,7 @@ const StudentDashboard = ({ user }: Props) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Savings Goals */}
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <CardTitle>Savings Goals</CardTitle>
             </CardHeader>
@@ -94,14 +94,14 @@ const StudentDashboard = ({ user }: Props) => {
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(value) => [`₹${value}`, 'Current Amount']} />
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(value) => [`₹${value}`, 'Current Amount']} />
                 </PieChart>
               </ResponsiveContainer>
             </CardContent>
           </Card>
 
           {/* Net Worth Trend */}
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <CardTitle>Net Worth Growth</CardTitle>
             </CardHeader>
@@ -110,7 +110,7 @@ const StudentDashboard = ({ user }: Props) => {
                 <BarChart data={profile.netWorth.trend}>
                   <XAxis dataKey="month" />
                   <YAxis />
-                  <Tooltip formatter={(value) => [`₹${Number(value).toLocaleString()}`, 'Net Worth']} />
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(value) => [`₹${Number(value).toLocaleString()}`, 'Net Worth']} />
                   <Bar dataKey="value" fill="hsl(217, 91%, 60%)" name="Net Worth" />
                 </BarChart>
               </ResponsiveContainer>
@@ -119,7 +119,7 @@ const StudentDashboard = ({ user }: Props) => {
         </div>
 
         {/* Goal Progress */}
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <CardTitle>Goal Progress</CardTitle>
           </CardHeader>
@@ -150,7 +150,7 @@ const StudentDashboard = ({ user }: Props) => {
         </Card>
 
         {/* Recommendations */}
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <CardTitle>Smart Recommendations</CardTitle>
           </CardHeader>

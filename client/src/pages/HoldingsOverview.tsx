@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PaywallGate } from '@/components/PaywallGate';
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -89,6 +90,20 @@ const performanceData = [
   { month: 'Jun', equity: 16.3, realEstate: 9.2, gold: 7.1, crypto: 48.9, cash: 4.2 }
 ];
 
+
+const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, name, percent }: any) => {
+  const RADIAN = Math.PI / 180;
+  const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+  const x = cx + radius * Math.cos(-midAngle * RADIAN);
+  const y = cy + radius * Math.sin(-midAngle * RADIAN);
+  if (percent < 0.05) return null;
+  return (
+    <text x={x} y={y} fill="white" textAnchor="middle" dominantBaseline="central" fontSize={11} fontWeight={600}>
+      {name}
+    </text>
+  );
+};
+
 const HoldingsOverview = () => {
   const [currency, setCurrency] = useState<'INR' | 'USD'>('INR');
   const [showRebalanceAlert, setShowRebalanceAlert] = useState(true);
@@ -116,12 +131,13 @@ const HoldingsOverview = () => {
   }));
 
   const getDeviationColor = (difference: number) => {
-    if (Math.abs(difference) > 5) return 'text-red-600';
-    if (Math.abs(difference) > 2) return 'text-amber-600';
+    if (Math.abs(difference) > 5) return 'text-destructive';
+    if (Math.abs(difference) > 2) return 'text-warning';
     return 'text-green-600';
   };
 
   return (
+    <PaywallGate required="pro" feature="Holdings overview">
     <DashboardLayout>
       <div className="space-y-8">
         <div className="flex justify-between items-center">
@@ -150,7 +166,7 @@ const HoldingsOverview = () => {
 
         {/* Enhanced Portfolio Summary */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="shadow-card">
+          <Card className="">
             <CardContent className="pt-6">
               <div className="text-center">
                 <DollarSign className="h-8 w-8 mx-auto mb-2 text-primary" />
@@ -166,7 +182,7 @@ const HoldingsOverview = () => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card">
+          <Card className="">
             <CardContent className="pt-6">
               <div className="text-center">
                 <Activity className="h-8 w-8 mx-auto mb-2 text-success" />
@@ -177,7 +193,7 @@ const HoldingsOverview = () => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card">
+          <Card className="">
             <CardContent className="pt-6">
               <div className="text-center">
                 <Target className="h-8 w-8 mx-auto mb-2 text-warning" />
@@ -190,7 +206,7 @@ const HoldingsOverview = () => {
             </CardContent>
           </Card>
 
-          <Card className="shadow-card">
+          <Card className="">
             <CardContent className="pt-6">
               <div className="text-center">
                 <BarChart3 className="h-8 w-8 mx-auto mb-2 text-primary" />
@@ -204,7 +220,7 @@ const HoldingsOverview = () => {
 
         {/* Rebalancing Alert */}
         {needsRebalancing && showRebalanceAlert && (
-          <Card className="shadow-card border-warning bg-gradient-to-r from-amber-50 to-orange-50">
+          <Card className=" border-warning bg-muted">
             <CardContent className="pt-6">
               <div className="flex items-start justify-between">
                 <div className="flex items-start gap-3">
@@ -236,7 +252,7 @@ const HoldingsOverview = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Enhanced Asset Allocation Pie Chart */}
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Target className="h-5 w-5" />
@@ -253,6 +269,8 @@ const HoldingsOverview = () => {
                     innerRadius={80}
                     outerRadius={140}
                     dataKey="value"
+                    label={renderCustomLabel}
+                    labelLine={false}
                     onClick={(data) => setSelectedAsset(data)}
                   >
                     {holdingsData.map((entry, index) => (
@@ -264,7 +282,7 @@ const HoldingsOverview = () => {
                       />
                     ))}
                   </Pie>
-                  <Tooltip 
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} 
                     formatter={(value, name) => [
                       `${value}% (${formatCurrency(holdingsData.find(h => h.name === name)?.amount || 0)})`,
                       'Allocation'
@@ -281,7 +299,7 @@ const HoldingsOverview = () => {
           </Card>
 
           {/* Target vs Current Allocation Bar Chart */}
-          <Card className="shadow-card">
+          <Card className="">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BarChart3 className="h-5 w-5" />
@@ -300,7 +318,7 @@ const HoldingsOverview = () => {
                     fontSize={12}
                   />
                   <YAxis />
-                  <Tooltip 
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} 
                     formatter={(value, name) => [
                       `${value}%`,
                       name === 'current' ? 'Current' : 'Target'
@@ -326,7 +344,7 @@ const HoldingsOverview = () => {
         </div>
 
         {/* Performance Trends */}
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <TrendingUp className="h-5 w-5" />
@@ -339,7 +357,7 @@ const HoldingsOverview = () => {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="month" />
                 <YAxis />
-                <Tooltip formatter={(value) => [`${value}%`, 'Return']} />
+                <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(value) => [`${value}%`, 'Return']} />
                 <Legend />
                 <Line type="monotone" dataKey="equity" stroke="hsl(217, 91%, 60%)" name="Equity" strokeWidth={2} />
                 <Line type="monotone" dataKey="crypto" stroke="hsl(280, 100%, 70%)" name="Crypto" strokeWidth={2} />
@@ -352,7 +370,7 @@ const HoldingsOverview = () => {
         </Card>
 
         {/* Selected Asset Detailed Breakdown */}
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <div className="w-4 h-4 rounded-full" style={{ backgroundColor: selectedAsset.color }}></div>
@@ -422,28 +440,28 @@ const HoldingsOverview = () => {
         </Card>
 
         {/* Performance Summary */}
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <CardTitle>Portfolio Performance Summary</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <div className="text-center p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg">
+              <div className="text-center p-4 bg-success/10 rounded-lg">
                 <p className="text-3xl font-bold text-success">12.8%</p>
                 <p className="text-sm text-muted-foreground">Overall CAGR</p>
                 <p className="text-xs text-success mt-1">vs 10.2% benchmark</p>
               </div>
-              <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg">
+              <div className="text-center p-4 bg-primary/10 rounded-lg">
                 <p className="text-3xl font-bold text-primary">11.5%</p>
                 <p className="text-sm text-muted-foreground">Portfolio IRR</p>
                 <p className="text-xs text-primary mt-1">Risk-adjusted return</p>
               </div>
-              <div className="text-center p-4 bg-gradient-to-br from-amber-50 to-yellow-50 rounded-lg">
+              <div className="text-center p-4 bg-warning/10 rounded-lg">
                 <p className="text-3xl font-bold text-warning">0.85</p>
                 <p className="text-sm text-muted-foreground">Sharpe Ratio</p>
                 <p className="text-xs text-warning mt-1">Good risk efficiency</p>
               </div>
-              <div className="text-center p-4 bg-gradient-to-br from-red-50 to-pink-50 rounded-lg">
+              <div className="text-center p-4 bg-muted rounded-lg">
                 <p className="text-3xl font-bold text-foreground">-12.3%</p>
                 <p className="text-sm text-muted-foreground">Max Drawdown</p>
                 <p className="text-xs text-muted-foreground mt-1">Worst decline period</p>
@@ -462,6 +480,7 @@ const HoldingsOverview = () => {
         </div>
       </div>
     </DashboardLayout>
+    </PaywallGate>
   );
 };
 

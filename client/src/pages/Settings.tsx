@@ -5,7 +5,8 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { User, Bell, Lock, Smartphone, Moon, Sun, Loader2, Crown } from "lucide-react";
+import { User, Bell, Lock, Smartphone, Loader2, Crown } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Link } from "react-router-dom";
 import { useTheme } from "next-themes";
 import { useAuth } from "@/contexts/AuthContext";
@@ -16,6 +17,7 @@ const Settings = () => {
   const { theme, setTheme } = useTheme();
   const { user } = useAuth();
   const [name, setName] = useState(user?.name || '');
+  const [occupation, setOccupation] = useState(user?.role || 'professional');
   const [settings, setSettings] = useState<any>({
     mfa_enabled: false, biometric_enabled: true, transaction_alerts: true,
     unusual_activity_alerts: true, budget_alerts: true, insights_tips: false, auto_refresh: true,
@@ -26,6 +28,7 @@ const Settings = () => {
   useEffect(() => {
     authApi.getMe().then((u: any) => {
       setName(u.name);
+      setOccupation(u.role || 'professional');
       setSettings({
         mfa_enabled: !!u.mfa_enabled, biometric_enabled: !!u.biometric_enabled,
         transaction_alerts: !!u.transaction_alerts, unusual_activity_alerts: !!u.unusual_activity_alerts,
@@ -37,7 +40,7 @@ const Settings = () => {
   const handleSaveProfile = async () => {
     setSaving(true);
     try {
-      await authApi.updateProfile({ name });
+      await authApi.updateProfile({ name, role: occupation });
       toast.success('Profile updated');
     } catch (err: any) {
       toast.error(err.message);
@@ -82,7 +85,7 @@ const Settings = () => {
           <p className="text-muted-foreground mt-1">Manage your account and preferences</p>
         </div>
 
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <div className="flex items-center gap-2"><User className="h-5 w-5 text-primary" /><CardTitle>Profile Information</CardTitle></div>
             <CardDescription>Update your personal details</CardDescription>
@@ -97,6 +100,18 @@ const Settings = () => {
                 <Label htmlFor="email">Email Address</Label>
                 <Input id="email" type="email" value={user?.email || ''} disabled />
               </div>
+              <div className="space-y-2">
+                <Label htmlFor="occupation">Occupation</Label>
+                <Select value={occupation} onValueChange={setOccupation}>
+                  <SelectTrigger id="occupation"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="student">Young Student</SelectItem>
+                    <SelectItem value="professional">Working Professional</SelectItem>
+                    <SelectItem value="high_networth">High Networth Holder</SelectItem>
+                    <SelectItem value="retiree">Retiree / Pensioner</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
             <Button onClick={handleSaveProfile} disabled={saving}>
               {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}Save Changes
@@ -104,7 +119,7 @@ const Settings = () => {
           </CardContent>
         </Card>
 
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <div className="flex items-center gap-2"><Lock className="h-5 w-5 text-primary" /><CardTitle>Security & Authentication</CardTitle></div>
             <CardDescription>Manage your security preferences</CardDescription>
@@ -135,7 +150,7 @@ const Settings = () => {
           </CardContent>
         </Card>
 
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <div className="flex items-center gap-2"><Bell className="h-5 w-5 text-primary" /><CardTitle>Notifications</CardTitle></div>
             <CardDescription>Choose what you want to be notified about</CardDescription>
@@ -158,27 +173,7 @@ const Settings = () => {
           </CardContent>
         </Card>
 
-        <Card className="shadow-card">
-          <CardHeader>
-            <div className="flex items-center gap-2"><Smartphone className="h-5 w-5 text-primary" /><CardTitle>App Preferences</CardTitle></div>
-            <CardDescription>Customize your app experience</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div><Label>Theme</Label><p className="text-sm text-muted-foreground">Switch between light and dark mode</p></div>
-              <div className="flex items-center gap-2">
-                <Button variant={theme === 'light' ? 'default' : 'outline'} size="sm" onClick={() => setTheme('light')} className="gap-2"><Sun className="h-4 w-4" />Light</Button>
-                <Button variant={theme === 'dark' ? 'default' : 'outline'} size="sm" onClick={() => setTheme('dark')} className="gap-2"><Moon className="h-4 w-4" />Dark</Button>
-              </div>
-            </div>
-            <div className="flex items-center justify-between">
-              <div><Label>Auto-refresh Dashboard</Label><p className="text-sm text-muted-foreground">Daily at 06:00 IST</p></div>
-              <Switch checked={settings.auto_refresh} onCheckedChange={() => toggle('auto_refresh')} />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="shadow-card">
+        <Card className="">
           <CardHeader>
             <div className="flex items-center gap-2"><Crown className="h-5 w-5 text-yellow-500" /><CardTitle>Subscription</CardTitle></div>
             <CardDescription>Your current plan and billing</CardDescription>

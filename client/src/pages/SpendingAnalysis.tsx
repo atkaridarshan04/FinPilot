@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PaywallGate } from '@/components/PaywallGate';
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -99,6 +100,20 @@ const monthlyTrends = [
   { month: 'Dec', food: 18500, transport: 8200, shopping: 12800, entertainment: 4500, healthcare: 6200 }
 ];
 
+
+const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, name, percent }: any) => {
+  const RADIAN = Math.PI / 180;
+  const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+  const x = cx + radius * Math.cos(-midAngle * RADIAN);
+  const y = cy + radius * Math.sin(-midAngle * RADIAN);
+  if (percent < 0.05) return null;
+  return (
+    <text x={x} y={y} fill="white" textAnchor="middle" dominantBaseline="central" fontSize={11} fontWeight={600}>
+      {name.split(' ')[0]}
+    </text>
+  );
+};
+
 const SpendingAnalysis = () => {
   const [selectedCategory, setSelectedCategory] = useState(spendingData[0]);
 
@@ -107,6 +122,7 @@ const SpendingAnalysis = () => {
   const budgetUtilization = (totalSpent / totalBudget) * 100;
 
   return (
+    <PaywallGate required="pro" feature="Spending analysis">
     <DashboardLayout>
       <div className="space-y-8">
         <div>
@@ -183,7 +199,7 @@ const SpendingAnalysis = () => {
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(value) => [`₹${Number(value).toLocaleString()}`, 'Amount']} />
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(value, _name, props) => [`₹${Number(value).toLocaleString()}`, props?.payload?.category ?? 'Amount']} />
                 </PieChart>
               </ResponsiveContainer>
             </CardContent>
@@ -199,7 +215,7 @@ const SpendingAnalysis = () => {
                 <LineChart data={monthlyTrends}>
                   <XAxis dataKey="month" />
                   <YAxis />
-                  <Tooltip formatter={(value) => [`₹${Number(value).toLocaleString()}`, '']} />
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(value) => [`₹${Number(value).toLocaleString()}`, '']} />
                   <Line type="monotone" dataKey="food" stroke="hsl(217, 91%, 60%)" name="Food" />
                   <Line type="monotone" dataKey="shopping" stroke="hsl(38, 92%, 50%)" name="Shopping" />
                   <Line type="monotone" dataKey="transport" stroke="hsl(142, 71%, 45%)" name="Transport" />
@@ -317,6 +333,7 @@ const SpendingAnalysis = () => {
         </Card>
       </div>
     </DashboardLayout>
+    </PaywallGate>
   );
 };
 
