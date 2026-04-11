@@ -7,7 +7,7 @@ services:
     container_name: finpilot-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: finpilot_auth
     ports:
       - "3306:3306"
@@ -15,7 +15,7 @@ services:
       - mysql-data:/var/lib/mysql
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -40,8 +40,8 @@ services:
     container_name: finpilot-rabbitmq
     restart: unless-stopped
     environment:
-      RABBITMQ_DEFAULT_USER: finpilot
-      RABBITMQ_DEFAULT_PASS: finpilot123
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -58,8 +58,8 @@ services:
     container_name: finpilot-mongo
     restart: unless-stopped
     environment:
-      MONGO_INITDB_ROOT_USERNAME: finpilot
-      MONGO_INITDB_ROOT_PASSWORD: finpilot123
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
     ports:
       - "27017:27017"
     volumes:
@@ -82,17 +82,17 @@ services:
       PORT: 3001
       DB_HOST: mysql
       DB_PORT: 3306
-      DB_USER: finpilot
-      DB_PASSWORD: finpilot123
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: finpilot_auth
-      JWT_SECRET: finpilot_jwt_secret_2026_production_key
-      JWT_EXPIRES_IN: 7d
-      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
-      CLIENT_URL: http://localhost
-      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
-      SMTP_PORT: ${SMTP_PORT:-587}
-      SMTP_USER: ${SMTP_USER:-}
-      SMTP_PASS: ${SMTP_PASS:-}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      CLIENT_URL: ${CLIENT_URL}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
     depends_on:
       mysql:
         condition: service_healthy
@@ -109,14 +109,14 @@ services:
       PORT: 3002
       DB_HOST: mysql
       DB_PORT: 3306
-      DB_USER: finpilot
-      DB_PASSWORD: finpilot123
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: finpilot_accounts
-      JWT_SECRET: finpilot_jwt_secret_2026_production_key
+      JWT_SECRET: ${JWT_SECRET}
       REDIS_URL: redis://redis:6379
-      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
-      CACHE_TTL: 300
-      CLIENT_URL: http://localhost
+      RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      CACHE_TTL: ${CACHE_TTL_DEFAULT}
+      CLIENT_URL: ${CLIENT_URL}
     depends_on:
       mysql:
         condition: service_healthy
@@ -135,15 +135,15 @@ services:
       PORT: 3003
       DB_HOST: mysql
       DB_PORT: 3306
-      DB_USER: finpilot
-      DB_PASSWORD: finpilot123
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: finpilot_transactions
-      MONGO_URL: mongodb://finpilot:finpilot123@mongo:27017/finpilot_analytics?authSource=admin
-      JWT_SECRET: finpilot_jwt_secret_2026_production_key
+      MONGO_URL: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongo:27017/finpilot_analytics?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
       REDIS_URL: redis://redis:6379
-      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
-      CACHE_TTL: 120
-      CLIENT_URL: http://localhost
+      RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      CACHE_TTL: ${CACHE_TTL_TRANSACTIONS}
+      CLIENT_URL: ${CLIENT_URL}
     depends_on:
       mysql:
         condition: service_healthy
@@ -164,14 +164,14 @@ services:
       PORT: 3004
       DB_HOST: mysql
       DB_PORT: 3306
-      DB_USER: finpilot
-      DB_PASSWORD: finpilot123
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: finpilot_portfolio
-      JWT_SECRET: finpilot_jwt_secret_2026_production_key
+      JWT_SECRET: ${JWT_SECRET}
       REDIS_URL: redis://redis:6379
-      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
-      CACHE_TTL: 300
-      CLIENT_URL: http://localhost
+      RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      CACHE_TTL: ${CACHE_TTL_DEFAULT}
+      CLIENT_URL: ${CLIENT_URL}
     depends_on:
       mysql:
         condition: service_healthy
@@ -190,14 +190,14 @@ services:
       PORT: 3005
       DB_HOST: mysql
       DB_PORT: 3306
-      DB_USER: finpilot
-      DB_PASSWORD: finpilot123
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: finpilot_auth
-      JWT_SECRET: finpilot_jwt_secret_2026_production_key
+      JWT_SECRET: ${JWT_SECRET}
       REDIS_URL: redis://redis:6379
-      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
-      CACHE_TTL: 60
-      CLIENT_URL: http://localhost
+      RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      CACHE_TTL: ${CACHE_TTL_ADMIN}
+      CLIENT_URL: ${CLIENT_URL}
     depends_on:
       mysql:
         condition: service_healthy
@@ -211,11 +211,10 @@ services:
     container_name: finpilot-notifications
     restart: unless-stopped
     environment:
-      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
+      RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672
     depends_on:
       rabbitmq:
         condition: service_healthy
-
 
   subscription-service:
     build: ./services/subscription-service
@@ -227,14 +226,14 @@ services:
       PORT: 3006
       DB_HOST: mysql
       DB_PORT: 3306
-      DB_USER: finpilot
-      DB_PASSWORD: finpilot123
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: finpilot_subscriptions
-      JWT_SECRET: finpilot_jwt_secret_2026_production_key
-      RABBITMQ_URL: amqp://finpilot:finpilot123@rabbitmq:5672
-      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-rzp_test_placeholder}
-      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-placeholder}
-      CLIENT_URL: http://localhost
+      JWT_SECRET: ${JWT_SECRET}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET}
+      CLIENT_URL: ${CLIENT_URL}
     depends_on:
       mysql:
         condition: service_healthy
@@ -247,12 +246,12 @@ services:
     build:
       context: ./client
       args:
-        VITE_AUTH_SERVICE_URL: http://localhost:3001
-        VITE_ACCOUNT_SERVICE_URL: http://localhost:3002
-        VITE_TRANSACTION_SERVICE_URL: http://localhost:3003
-        VITE_PORTFOLIO_SERVICE_URL: http://localhost:3004
-        VITE_ADMIN_SERVICE_URL: http://localhost:3005
-        VITE_SUBSCRIPTION_SERVICE_URL: http://localhost:3006
+        VITE_AUTH_SERVICE_URL: ${VITE_AUTH_SERVICE_URL}
+        VITE_ACCOUNT_SERVICE_URL: ${VITE_ACCOUNT_SERVICE_URL}
+        VITE_TRANSACTION_SERVICE_URL: ${VITE_TRANSACTION_SERVICE_URL}
+        VITE_PORTFOLIO_SERVICE_URL: ${VITE_PORTFOLIO_SERVICE_URL}
+        VITE_ADMIN_SERVICE_URL: ${VITE_ADMIN_SERVICE_URL}
+        VITE_SUBSCRIPTION_SERVICE_URL: ${VITE_SUBSCRIPTION_SERVICE_URL}
     container_name: finpilot-client
     restart: unless-stopped
     ports:
