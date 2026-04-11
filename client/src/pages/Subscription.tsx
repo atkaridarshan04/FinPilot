@@ -52,6 +52,7 @@ const Subscription = () => {
   useEffect(() => {
     if (searchParams.get('success') === 'true') {
       toast.success('Subscription activated! Welcome to your new plan.');
+      refetchSub();
       refresh();
       setSearchParams({});
     } else if (searchParams.get('cancelled') === 'true') {
@@ -75,6 +76,7 @@ const Subscription = () => {
 
       if (!res.order_id) {
         toast.success(res.message || 'Plan updated');
+        refetchSub();
         refresh();
         setActionLoading(null);
         return;
@@ -99,6 +101,7 @@ const Subscription = () => {
               billing_cycle: billing,
             });
             toast.success('Payment successful! Your plan is now active.');
+            refetchSub();
             refresh();
           } catch {
             toast.error('Payment verification failed. Contact support.');

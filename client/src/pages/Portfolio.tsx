@@ -144,7 +144,7 @@ const Portfolio = () => {
                       <Pie data={allocations.map(a => ({ name: a.asset_class, value: Number(a.current_percent), fill: a.color }))} cx="50%" cy="50%" innerRadius={60} outerRadius={120} dataKey="value">
                         {allocations.map((a, i) => <Cell key={i} fill={a.color} />)}
                       </Pie>
-                      <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(v) => [`${v}%`, 'Allocation']} />
+                      <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(v, name) => [`${v}%`, name]} />
                     </RechartsPie>
                   </ResponsiveContainer>
                 </CardContent>
@@ -204,10 +204,10 @@ const Portfolio = () => {
                     <h4 className="font-semibold mb-4">Simulated Allocation</h4>
                     <ResponsiveContainer width="100%" height={250}>
                       <RechartsPie>
-                        <Pie data={simulatorData} cx="50%" cy="50%" innerRadius={50} outerRadius={100} dataKey="value">
+                        <Pie data={simulatorData} cx="50%" cy="50%" innerRadius={60} outerRadius={120} dataKey="value">
                           {simulatorData.map((e, i) => <Cell key={i} fill={e.color} />)}
                         </Pie>
-                        <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(v) => [`${v}%`, 'Allocation']} />
+                        <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} formatter={(v, name) => [`${v}%`, name]} />
                       </RechartsPie>
                     </ResponsiveContainer>
                     {simulationResults.expectedReturn > 0 && (

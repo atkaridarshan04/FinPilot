@@ -91,19 +91,6 @@ const performanceData = [
 ];
 
 
-const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, name, percent }: any) => {
-  const RADIAN = Math.PI / 180;
-  const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
-  const x = cx + radius * Math.cos(-midAngle * RADIAN);
-  const y = cy + radius * Math.sin(-midAngle * RADIAN);
-  if (percent < 0.05) return null;
-  return (
-    <text x={x} y={y} fill="white" textAnchor="middle" dominantBaseline="central" fontSize={11} fontWeight={600}>
-      {name}
-    </text>
-  );
-};
-
 const HoldingsOverview = () => {
   const [currency, setCurrency] = useState<'INR' | 'USD'>('INR');
   const [showRebalanceAlert, setShowRebalanceAlert] = useState(true);
@@ -269,8 +256,6 @@ const HoldingsOverview = () => {
                     innerRadius={80}
                     outerRadius={140}
                     dataKey="value"
-                    label={renderCustomLabel}
-                    labelLine={false}
                     onClick={(data) => setSelectedAsset(data)}
                   >
                     {holdingsData.map((entry, index) => (
@@ -285,7 +270,7 @@ const HoldingsOverview = () => {
                   <Tooltip contentStyle={{ backgroundColor: 'hsl(0,0%,14%)', border: '1px solid hsl(0,0%,22%)', borderRadius: '6px', color: 'hsl(0,0%,95%)' }} itemStyle={{ color: 'hsl(0,0%,85%)' }} labelStyle={{ color: 'hsl(0,0%,60%)' }} 
                     formatter={(value, name) => [
                       `${value}% (${formatCurrency(holdingsData.find(h => h.name === name)?.amount || 0)})`,
-                      'Allocation'
+                      name
                     ]} 
                   />
                 </PieChart>
