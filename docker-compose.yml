@@ -240,22 +240,34 @@ services:
       rabbitmq:
         condition: service_healthy
 
-  # ─── Frontend ─────────────────────────────────────────────────────────────────
+# ─── Add the Gateway ────────────────────────────────────────────────────────
+  gateway:
+    image: nginx:alpine
+    container_name: finpilot-gateway
+    restart: unless-stopped
+    ports:
+      - "8080:80" # This is where ngrok will point
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - auth-service
+      - client
 
+  # ─── Update the Client ──────────────────────────────────────────────────────
   client:
     build:
       context: ./client
       args:
-        VITE_AUTH_SERVICE_URL: ${VITE_AUTH_SERVICE_URL}
-        VITE_ACCOUNT_SERVICE_URL: ${VITE_ACCOUNT_SERVICE_URL}
-        VITE_TRANSACTION_SERVICE_URL: ${VITE_TRANSACTION_SERVICE_URL}
-        VITE_PORTFOLIO_SERVICE_URL: ${VITE_PORTFOLIO_SERVICE_URL}
-        VITE_ADMIN_SERVICE_URL: ${VITE_ADMIN_SERVICE_URL}
-        VITE_SUBSCRIPTION_SERVICE_URL: ${VITE_SUBSCRIPTION_SERVICE_URL}
+        # All point to the same ngrok domain — nginx gateway routes by path prefix
+        VITE_AUTH_SERVICE_URL: ${NGROK_URL}
+        VITE_ACCOUNT_SERVICE_URL: ${NGROK_URL}
+        VITE_TRANSACTION_SERVICE_URL: ${NGROK_URL}
+        VITE_PORTFOLIO_SERVICE_URL: ${NGROK_URL}
+        VITE_ADMIN_SERVICE_URL: ${NGROK_URL}
+        VITE_SUBSCRIPTION_SERVICE_URL: ${NGROK_URL}
     container_name: finpilot-client
     restart: unless-stopped
-    ports:
-      - "80:80"
+    # Port 80 is now handled by the gateway internally
     depends_on:
       - auth-service
       - account-service

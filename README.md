@@ -149,7 +149,7 @@ Key variables to configure:
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` | SMTP config for OTP emails |
 | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | Razorpay API keys |
 | `CLIENT_URL` | Frontend URL (e.g. `http://localhost`) |
-| `VITE_*_SERVICE_URL` | Backend service URLs baked into the frontend at build time |
+| `NGROK_URL` | Public base URL for the gateway (e.g. `https://xyz.ngrok-free.app` or `http://localhost:8080`). All `VITE_*_SERVICE_URL` build args are derived from this single variable. |
 
 > **Security note:** Never commit your `.env` file. The `.gitignore` already excludes it.
 
